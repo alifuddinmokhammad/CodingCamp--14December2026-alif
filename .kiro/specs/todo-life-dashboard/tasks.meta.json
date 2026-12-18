@@ -1,0 +1,419 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project files and folder structure": [
+      {
+        "executionId": "d89a9bd0-a6b3-4301-869c-cb242e5623af",
+        "chatSessionId": "sess_ccdbb8af-ce22-483e-a203-4a7eeb467e29",
+        "timestamp": 1797572546118
+      },
+      {
+        "executionId": "d89a9bd0-a6b3-4301-869c-cb242e5623af",
+        "chatSessionId": "sess_ccdbb8af-ce22-483e-a203-4a7eeb467e29",
+        "timestamp": 1797575400360
+      }
+    ],
+    "1.1. Create `index.html` with semantic `<header>`, `<section id=\"timer\">`, `<section id=\"todos\">`, and `<section id=\"links\">` elements, plus `<link>` and `<script>` tags pointing to `css/style.css` and `js/app.js`": [
+      {
+        "executionId": "d89a9bd0-a6b3-4301-869c-cb242e5623af",
+        "chatSessionId": "sess_ccdbb8af-ce22-483e-a203-4a7eeb467e29",
+        "timestamp": 1797575391615
+      }
+    ],
+    "1.2. Create `css/style.css` as an empty file": [
+      {
+        "executionId": "d89a9bd0-a6b3-4301-869c-cb242e5623af",
+        "chatSessionId": "sess_ccdbb8af-ce22-483e-a203-4a7eeb467e29",
+        "timestamp": 1797575396410
+      }
+    ],
+    "1.3. Create `js/app.js` with a `DOMContentLoaded` listener and stub sections for Greeting, Timer, Todo, and QuickLinks modules": [
+      {
+        "executionId": "d89a9bd0-a6b3-4301-869c-cb242e5623af",
+        "chatSessionId": "sess_ccdbb8af-ce22-483e-a203-4a7eeb467e29",
+        "timestamp": 1797575400310
+      }
+    ],
+    "2. Implement the Storage helper": [
+      {
+        "executionId": "40ae6035-9434-480d-812e-788cb1903eae",
+        "chatSessionId": "sess_0e6e2f20-a81f-475e-b05e-0f9bdef62daa",
+        "timestamp": 1797575442963
+      },
+      {
+        "executionId": "40ae6035-9434-480d-812e-788cb1903eae",
+        "chatSessionId": "sess_0e6e2f20-a81f-475e-b05e-0f9bdef62daa",
+        "timestamp": 1797575478176
+      }
+    ],
+    "2.1. Write `storageGet(key, fallback)` that calls `JSON.parse(localStorage.getItem(key))` and returns `fallback` on any error or missing key": [
+      {
+        "executionId": "40ae6035-9434-480d-812e-788cb1903eae",
+        "chatSessionId": "sess_0e6e2f20-a81f-475e-b05e-0f9bdef62daa",
+        "timestamp": 1797575474139
+      }
+    ],
+    "2.2. Write `storageSet(key, value)` that calls `localStorage.setItem(key, JSON.stringify(value))` wrapped in a try/catch": [
+      {
+        "executionId": "40ae6035-9434-480d-812e-788cb1903eae",
+        "chatSessionId": "sess_0e6e2f20-a81f-475e-b05e-0f9bdef62daa",
+        "timestamp": 1797575478124
+      }
+    ],
+    "3.1. On load, read `dashboard_name` from Local Storage and render it in the greeting, defaulting to `\"Friend\"`": [
+      {
+        "executionId": "54b1977c-5362-42ad-9c96-172ed29af1e6",
+        "chatSessionId": "sess_6b6756fe-5d15-469b-915a-e684de9ff99b",
+        "timestamp": 1797575524211
+      },
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593625372
+      }
+    ],
+    "3.2. Implement `getSalutation(hour)` mapping hour ranges to \"Good morning\", \"Good afternoon\", \"Good evening\", \"Good night\"": [
+      {
+        "executionId": "54b1977c-5362-42ad-9c96-172ed29af1e6",
+        "chatSessionId": "sess_6b6756fe-5d15-469b-915a-e684de9ff99b",
+        "timestamp": 1797575526549
+      },
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593629859
+      }
+    ],
+    "3.3. Start a 1-second `setInterval` that updates the HH:MM:SS clock display each tick": [
+      {
+        "executionId": "54b1977c-5362-42ad-9c96-172ed29af1e6",
+        "chatSessionId": "sess_6b6756fe-5d15-469b-915a-e684de9ff99b",
+        "timestamp": 1797575528253
+      },
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593633946
+      }
+    ],
+    "3.4. Format and render the full date string (e.g., \"Friday, 18 December 2026\") each tick using `toLocaleDateString` with explicit options": [
+      {
+        "executionId": "54b1977c-5362-42ad-9c96-172ed29af1e6",
+        "chatSessionId": "sess_6b6756fe-5d15-469b-915a-e684de9ff99b",
+        "timestamp": 1797575529992
+      },
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593638080
+      },
+      {
+        "executionId": "576c5e1f-053e-4674-af23-41f148bd1fd0",
+        "chatSessionId": "sess_87258ff3-b9ec-4100-802f-eafbe1c5358e",
+        "timestamp": 1797593690166
+      },
+      {
+        "executionId": "576c5e1f-053e-4674-af23-41f148bd1fd0",
+        "chatSessionId": "sess_87258ff3-b9ec-4100-802f-eafbe1c5358e",
+        "timestamp": 1797593702179
+      }
+    ],
+    "3.5. Add an inline edit control so the user can change and save their name; persist the new value to `dashboard_name` and re-render the greeting immediately": [
+      {
+        "executionId": "54b1977c-5362-42ad-9c96-172ed29af1e6",
+        "chatSessionId": "sess_6b6756fe-5d15-469b-915a-e684de9ff99b",
+        "timestamp": 1797575531641
+      },
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593643709
+      }
+    ],
+    "3. Implement the Greeting widget": [
+      {
+        "executionId": "d95e840b-9dce-4ed0-b1e1-79a775e83049",
+        "chatSessionId": "sess_41cd3df1-8bbf-44a7-a64d-9d7b32e82673",
+        "timestamp": 1797593582350
+      },
+      {
+        "executionId": "576c5e1f-053e-4674-af23-41f148bd1fd0",
+        "chatSessionId": "sess_87258ff3-b9ec-4100-802f-eafbe1c5358e",
+        "timestamp": 1797593690040
+      },
+      {
+        "executionId": "576c5e1f-053e-4674-af23-41f148bd1fd0",
+        "chatSessionId": "sess_87258ff3-b9ec-4100-802f-eafbe1c5358e",
+        "timestamp": 1797593702265
+      }
+    ],
+    "4. Implement the Focus Timer widget": [
+      {
+        "executionId": "219b9eee-a197-4467-ae2d-a6a550545deb",
+        "chatSessionId": "sess_00e70908-4b41-4e99-a313-f6d3c3b97d2e",
+        "timestamp": 1797593731102
+      },
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616161955
+      },
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616328212
+      }
+    ],
+    "4.1. Initialise in-memory timer state `{ remaining: 1500, intervalId: null, running: false }` and render `25:00` on page load": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616296148
+      }
+    ],
+    "4.2. Implement `startTimer()`: guard against double-start, call `setInterval(tick, 1000)`, update `running` flag, re-render controls": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616301481
+      }
+    ],
+    "4.3. Implement `tick()`: decrement `remaining`, update MM:SS display; call `completeTimer()` when `remaining` reaches 0": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616306788
+      }
+    ],
+    "4.4. Implement `stopTimer()`: clear interval, set `running = false`, re-render controls; retain remaining time": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616311990
+      }
+    ],
+    "4.5. Implement `resetTimer()`: call `stopTimer()`, set `remaining = 1500`, re-render display to `25:00`": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616317334
+      }
+    ],
+    "4.6. Implement `completeTimer()`: call `stopTimer()`, apply `.timer--done` CSS class as visual cue": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616322215
+      }
+    ],
+    "4.7. Wire Start, Stop, and Reset buttons to their functions; apply disabled attribute based on `running` state after each state change": [
+      {
+        "executionId": "bc426b56-2226-4491-b4ef-8aae96a8760e",
+        "chatSessionId": "sess_804829cc-58bb-433d-941f-65fdce31f071",
+        "timestamp": 1797616328084
+      }
+    ],
+    "5.1. On load, call `storageGet('dashboard_todos', [])` and render all restored tasks": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616569380
+      },
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616642004
+      }
+    ],
+    "5.2. Implement `addTask(text)`: trim input, reject blank with inline error \"Task cannot be empty\", otherwise create a Task object (id, text, done, createdAt), push, persist, and re-render": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616646155
+      }
+    ],
+    "5.3. Implement `renderTasks()`: build the task list from the in-memory array; apply `.task--done` class and strikethrough to completed tasks; show \"{done} / {total} done\" counter": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616650230
+      }
+    ],
+    "5.4. Implement inline edit mode: clicking edit switches task text to an `<input>`, saving replaces text (reject blank, revert on empty), persists, and re-renders": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616654085
+      }
+    ],
+    "5.5. Implement `toggleTask(id)`: flip `done`, persist, re-render": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616659174
+      }
+    ],
+    "5.6. Implement `deleteTask(id)`: splice from array, persist, re-render": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616664264
+      }
+    ],
+    "5. Implement the To-Do List widget": [
+      {
+        "executionId": "c3a0dba0-ddca-45bb-bc1b-023092db1411",
+        "chatSessionId": "sess_88ecfce6-4e8e-46b9-9d02-32f1e28ea2b2",
+        "timestamp": 1797616664401
+      }
+    ],
+    "6. Implement the Quick Links widget": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616794507
+      },
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616863963
+      }
+    ],
+    "6.1. On load, call `storageGet('dashboard_links', [])` and render all restored link buttons": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616839163
+      }
+    ],
+    "6.2. Implement `addLink(label, url)`: validate label non-empty and URL parseable via `new URL()`; show inline errors on failure; otherwise create Link object, push, persist, re-render": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616845311
+      }
+    ],
+    "6.3. Implement `renderLinks()`: for each link render a `<button>` with the label and a ✕ delete control": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616851439
+      }
+    ],
+    "6.4. Wire link button click to `window.open(url, '_blank', 'noopener,noreferrer')`": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616857745
+      }
+    ],
+    "6.5. Implement `deleteLink(id)`: splice from array, persist, re-render": [
+      {
+        "executionId": "5f919ee9-a9a8-4df7-bf66-9ad4bd91dbe7",
+        "chatSessionId": "sess_e67c2255-68eb-4d22-81d2-d0e4001e1ad9",
+        "timestamp": 1797616863824
+      }
+    ],
+    "7. Style all widgets in `css/style.css`": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797616960079
+      },
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617100818
+      }
+    ],
+    "7.1. Define CSS custom properties for the colour palette, font stack, and spacing scale": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617068634
+      }
+    ],
+    "7.2. Implement CSS Grid layout so widgets arrange responsively from 320 px to 1440 px": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617074481
+      }
+    ],
+    "7.3. Style the Greeting widget: large clock, readable date, greeting text, name edit control": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617079830
+      }
+    ],
+    "7.4. Style the Timer widget: large MM:SS display, three control buttons, `.timer--done` visual state": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617085436
+      }
+    ],
+    "7.5. Style the To-Do List widget: input row, task rows with toggle/edit/delete controls, `.task--done` strikethrough, counter badge": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617091073
+      }
+    ],
+    "7.6. Style the Quick Links widget: link button grid, ✕ delete control, add-link form": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617094942
+      }
+    ],
+    "7.7. Add focus and hover states with sufficient colour contrast": [
+      {
+        "executionId": "74a8c3c3-2e8f-4e35-859a-3e3d4a64eb76",
+        "chatSessionId": "sess_5114511a-457c-42c1-95f3-2ed7e7879ba3",
+        "timestamp": 1797617100683
+      }
+    ],
+    "8.1. Open `index.html` directly (file://) in Chrome, Firefox, Edge, and Safari; verify all widgets render and function correctly": [
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617203938
+      },
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617475944
+      }
+    ],
+    "8.2. Verify initial render completes in under 1 second using browser DevTools": [
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617480706
+      }
+    ],
+    "8.3. Confirm UI response to interactions (add/edit/delete task, timer tick) is under 100 ms": [
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617485814
+      }
+    ],
+    "8.4. Verify Local Storage round-trip: perform add/edit/toggle/delete operations, reload, confirm state is restored correctly": [
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617490985
+      }
+    ],
+    "8. Cross-browser and performance verification": [
+      {
+        "executionId": "770b669a-4a83-42df-bcaf-0f656c4e5c4c",
+        "chatSessionId": "sess_4f683ad7-41a9-4459-81f2-fefe1920ef7d",
+        "timestamp": 1797617491122
+      }
+    ]
+  }
+}

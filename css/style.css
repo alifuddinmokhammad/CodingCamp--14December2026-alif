@@ -1,0 +1,478 @@
+/* =============================================================================
+   Life Dashboard — style.css
+   Zero-dependency vanilla CSS. Layout: CSS Grid + Flexbox.
+   Supports 320 px – 1440 px screen widths.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   Reset & Base
+   ----------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* -----------------------------------------------------------------------------
+   7.1 — CSS Custom Properties: colours, font stack, spacing scale
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Colour palette */
+  --color-bg:        #0f172a;
+  --color-surface:   #1e293b;
+  --color-border:    #334155;
+  --color-text:      #f1f5f9;
+  --color-muted:     #94a3b8;
+  --color-accent:    #38bdf8;
+  --color-danger:    #f87171;
+  --color-done:      #4ade80;
+  --color-done-bg:   #052e16;
+
+  /* Misc */
+  --radius:          0.75rem;
+
+  /* Font stack */
+  --font-stack:      system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing scale */
+  --space-xs:        0.25rem;
+  --space-sm:        0.5rem;
+  --space-md:        1rem;
+  --space-lg:        1.5rem;
+  --space-xl:        2rem;
+
+  /* Legacy alias kept for existing declarations */
+  --gap:             1.25rem;
+
+  font-size: 16px;
+}
+
+/* -----------------------------------------------------------------------------
+   7.2 — Body: CSS Grid layout, constrained width, responsive columns
+   ----------------------------------------------------------------------------- */
+body {
+  background-color: var(--color-bg);
+  color:            var(--color-text);
+  font-family:      var(--font-stack);
+  line-height:      1.5;
+  min-height:       100vh;
+
+  /* Constrain layout width and centre on wide viewports */
+  max-width:        1440px;
+  margin:           0 auto;
+
+  padding:          var(--gap);
+  display:          grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap:              var(--gap);
+  align-items:      start;
+}
+
+/* Make header span full width */
+header#greeting {
+  grid-column: 1 / -1;
+}
+
+/* -----------------------------------------------------------------------------
+   Widget card base
+   ----------------------------------------------------------------------------- */
+header#greeting,
+section {
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding:       var(--space-lg);
+}
+
+h2 {
+  font-size:      1.1rem;
+  font-weight:    600;
+  color:          var(--color-accent);
+  margin-bottom:  var(--space-md);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* -----------------------------------------------------------------------------
+   7.3 — Greeting Widget
+   ----------------------------------------------------------------------------- */
+#greeting {
+  display:     flex;
+  flex-wrap:   wrap;
+  align-items: center;
+  gap:         0.75rem 1.5rem;
+}
+
+.greeting-salutation {
+  font-size:   1.5rem;
+  font-weight: 600;
+  flex:        1 1 auto;
+}
+
+/* Hidden by default on first paint; JS sets style.display='none' on init
+   via exitEditMode(), and clears it (style.display='') in enterEditMode()
+   to reveal the flex layout defined here. */
+.greeting-edit {
+  display: flex;
+  gap:     var(--space-sm);
+  flex:    1 1 auto;
+  /* Visually hidden before JS runs via the HTML hidden attribute fallback.
+     JS exitEditMode() applies style.display='none' on DOMContentLoaded,
+     so the edit row is never visible until the user clicks "Edit Name". */
+}
+
+.greeting-clock {
+  font-size:   2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color:       var(--color-accent);
+  flex:        1 1 100%;
+}
+
+.greeting-date {
+  font-size: 0.95rem;
+  color:     var(--color-muted);
+  flex:      1 1 100%;
+}
+
+/* Small inline edit icon/link feel — minimal chrome */
+#name-edit-btn {
+  font-size:    0.75rem;
+  color:        var(--color-muted);
+  background:   transparent;
+  border:       1px solid transparent;
+  border-radius: 0.3rem;
+  padding:      0.2rem 0.5rem;
+  font-weight:  400;
+  vertical-align: middle;
+}
+
+#name-edit-btn:hover:not(:disabled) {
+  color:        var(--color-text);
+  border-color: var(--color-border);
+  background:   transparent;
+}
+
+/* -----------------------------------------------------------------------------
+   7.4 — Focus Timer Widget
+   ----------------------------------------------------------------------------- */
+#timer {
+  text-align: center;
+}
+
+.timer-display {
+  font-size:    4rem;
+  font-weight:  700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+  color:        var(--color-text);
+  transition:   color 0.3s;
+}
+
+.timer-controls {
+  display:         flex;
+  justify-content: center;
+  gap:             0.75rem;
+  flex-wrap:       wrap;
+}
+
+/* Visual cue when timer completes */
+#timer.timer--done .timer-display {
+  color: var(--color-done);
+}
+
+#timer.timer--done {
+  border-color: var(--color-done);
+  background:   var(--color-done-bg);
+}
+
+/* -----------------------------------------------------------------------------
+   Buttons (shared base)
+   ----------------------------------------------------------------------------- */
+button {
+  cursor:        pointer;
+  border:        1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background:    var(--color-surface);
+  color:         var(--color-text);
+  padding:       0.45rem 1rem;
+  font-size:     0.9rem;
+  transition:    background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background:   var(--color-border);
+  border-color: var(--color-accent);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor:  not-allowed;
+}
+
+/* 7.7 — Focus states: suppress default outline, replace with :focus-visible */
+button:focus {
+  outline: none;
+}
+
+button:focus-visible {
+  outline:        2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  outline:        2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Accent (primary) buttons */
+button[type="submit"],
+#name-save-btn,
+#timer-start-btn {
+  background:  var(--color-accent);
+  border-color: var(--color-accent);
+  color:        #0f172a;
+  font-weight:  600;
+}
+
+button[type="submit"]:hover:not(:disabled),
+#name-save-btn:hover:not(:disabled),
+#timer-start-btn:hover:not(:disabled) {
+  background:   #7dd3fc;
+  border-color: #7dd3fc;
+}
+
+/* -----------------------------------------------------------------------------
+   Inputs (shared)
+   ----------------------------------------------------------------------------- */
+input[type="text"],
+input[type="url"] {
+  background:    var(--color-bg);
+  border:        1px solid var(--color-border);
+  border-radius: 0.4rem;
+  color:         var(--color-text);
+  padding:       0.45rem 0.75rem;
+  font-size:     0.9rem;
+  width:         100%;
+  transition:    border-color 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus {
+  outline:      none;
+  border-color: var(--color-accent);
+}
+
+/* Greeting name input — inline, narrower */
+#name-input {
+  width: auto;
+  flex:  1 1 auto;
+}
+
+/* -----------------------------------------------------------------------------
+   Error messages
+   ----------------------------------------------------------------------------- */
+.error-msg {
+  color:      var(--color-danger);
+  font-size:  0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* -----------------------------------------------------------------------------
+   7.5 — To-Do List Widget
+   ----------------------------------------------------------------------------- */
+#todos form {
+  display:       flex;
+  gap:           var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+#todos form input {
+  flex: 1;
+}
+
+/* Badge-style counter — pill shape */
+.todo-counter {
+  display:       inline-block;
+  font-size:     0.8rem;
+  color:         var(--color-muted);
+  background:    var(--color-bg);
+  border:        1px solid var(--color-border);
+  border-radius: 999px;
+  padding:       0.2rem 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+#todo-list {
+  list-style:     none;
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-sm);
+  margin-top:     0.75rem;
+}
+
+#todo-list li {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-sm);
+  padding:       0.5rem 0.6rem;
+  background:    var(--color-bg);
+  border:        1px solid var(--color-border);
+  border-radius: 0.4rem;
+}
+
+#todo-list li input[type="checkbox"] {
+  width:        1.1rem;
+  height:       1.1rem;
+  flex-shrink:  0;
+  accent-color: var(--color-accent);
+}
+
+.task-text {
+  flex:       1;
+  font-size:  0.95rem;
+  word-break: break-word;
+}
+
+.task--done .task-text {
+  text-decoration: line-through;
+  color:           var(--color-muted);
+}
+
+.task-edit-input {
+  flex:          1;
+  background:    var(--color-bg);
+  border:        1px solid var(--color-accent);
+  border-radius: 0.4rem;
+  color:         var(--color-text);
+  padding:       0.3rem 0.5rem;
+  font-size:     0.95rem;
+}
+
+/* Task action buttons: edit (first button) and delete (last button) */
+#todo-list li button:first-of-type {
+  /* Edit button — compact secondary styling */
+  font-size:  0.8rem;
+  padding:    0.25rem 0.55rem;
+  color:      var(--color-muted);
+  background: transparent;
+  border-color: var(--color-border);
+  flex-shrink: 0;
+}
+
+#todo-list li button:first-of-type:hover:not(:disabled) {
+  color:        var(--color-text);
+  background:   var(--color-border);
+  border-color: var(--color-accent);
+}
+
+#todo-list li button:last-child {
+  /* Delete button — danger accent */
+  font-size:  0.85rem;
+  padding:    0.25rem 0.55rem;
+  color:      var(--color-danger);
+  background: transparent;
+  border-color: var(--color-border);
+  flex-shrink: 0;
+}
+
+#todo-list li button:last-child:hover:not(:disabled) {
+  background:   var(--color-danger);
+  color:        var(--color-text);
+  border-color: var(--color-danger);
+}
+
+/* -----------------------------------------------------------------------------
+   7.6 — Quick Links Widget
+   ----------------------------------------------------------------------------- */
+#links form {
+  display:               grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap:                   var(--space-sm);
+  margin-bottom:         var(--space-sm);
+}
+
+@media (max-width: 480px) {
+  #links form {
+    grid-template-columns: 1fr;
+  }
+}
+
+#link-grid {
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        var(--space-sm);
+  margin-top: 0.75rem;
+}
+
+.link-card {
+  display:       flex;
+  align-items:   center;
+  gap:           0.3rem;
+  background:    var(--color-bg);
+  border:        1px solid var(--color-border);
+  border-radius: 0.4rem;
+  padding:       0 0 0 0.75rem;
+  overflow:      hidden;
+  transition:    border-color 0.15s, box-shadow 0.15s;
+}
+
+/* 7.6 — Hover effect on the whole card */
+.link-card:hover {
+  border-color: var(--color-accent);
+  /* Fallback for browsers that don't support color-mix() (Safari < 16.2) */
+  box-shadow:   0 0 0 2px rgba(56, 189, 248, 0.20);
+  /* Progressive enhancement: use color-mix() where supported */
+  box-shadow:   0 0 0 2px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.link-card button.link-open {
+  background:  transparent;
+  border:      none;
+  color:       var(--color-accent);
+  font-size:   0.9rem;
+  padding:     0.45rem 0.25rem 0.45rem 0;
+}
+
+.link-card button.link-open:hover:not(:disabled) {
+  color:      #7dd3fc;
+  background: transparent;
+  border-color: transparent;
+}
+
+.link-card button.link-delete {
+  background:    transparent;
+  border:        none;
+  border-left:   1px solid var(--color-border);
+  color:         var(--color-muted);
+  padding:       0.45rem 0.6rem;
+  font-size:     0.8rem;
+  border-radius: 0;
+}
+
+.link-card button.link-delete:hover {
+  background:   var(--color-danger);
+  color:        var(--color-text);
+  border-color: var(--color-danger);
+}
+
+/* -----------------------------------------------------------------------------
+   7.2 / Responsive tweaks
+   ----------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .greeting-clock {
+    font-size: 2rem;
+  }
+
+  .timer-display {
+    font-size: 3rem;
+  }
+}
+
+/* Safety override: single column on very narrow viewports (< 360 px) */
+@media (max-width: 360px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+}
